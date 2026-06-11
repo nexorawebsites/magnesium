@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Magnesium - Premium Health Supplement | مكمل المغنيسيوم الفاخر">
+<meta name="keywords" content="magnesium, supplement, health, premium, luxury, مغنيسيوم, مكمل غذائي">
+<title>Magnesium | Premium Health Supplement</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+
+:root {
+--gold: #C9A84C;
+--gold-light: #E8D48B;
+--gold-dark: #9A7B2E;
+--navy: #0A1628;
+--navy-light: #132240;
+--navy-mid: #1A2D50;
+--white: #FFFFFF;
+--off-white: #F5F3EE;
+--silver: #C0C5CE;
+--glass-bg: rgba(255, 255, 255, 0.05);
+--glass-border: rgba(255, 255, 255, 0.1);
+--glass-bg-light: rgba(255, 255, 255, 0.08);
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+overflow-x: hidden;
+}
+
+body {
+font-family: 'Inter', 'Tajawal', sans-serif;
+background: var(--navy);
+color: var(--white);
+overflow-x: hidden;
+cursor: default;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ===== LOADING SCREEN ===== */
+#loader {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background: var(--navy);
+z-index: 99999;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden {
+opacity: 0;
+visibility: hidden;
+}
+.loader-logo {
+font-family: 'Playfair Display', serif;
+font-size: 3rem;
+font-weight: 700;
+color: var(--gold);
+letter-spacing: 12px;
+text-transform: uppercase;
+margin-bottom: 40px;
+opacity: 0;
+animation: loaderFadeIn 1s ease forwards 0.3s;
+}
+.loader-bar-container {
+width: 200px;
+height: 2px;
+background: rgba(255,255,255,0.1);
+border-radius: 2px;
+overflow: hidden;
+opacity: 0;
+animation: loaderFadeIn 1s ease forwards 0.6s;
+}
+.loader-bar {
+height: 100%;
+width: 0%;
+background: linear-gradient(90deg, var(--gold), var(--gold-light));
+border-radius: 2px;
+animation: loaderProgress 2s ease forwards 0.8s;
+}
+.loader-text {
+margin-top: 20px;
+font-size: 0.75rem;
+letter-spacing: 4px;
+text-transform: uppercase;
+color: var(--silver);
+opacity: 0;
+animation: loaderFadeIn 1s ease forwards 0.9s;
+}
+@keyframes loaderFadeIn {
+to { opacity: 1; }
+}
+@keyframes loaderProgress {
+to { width: 100%; }
+}
+
+/* ===== CURSOR ===== */
+.custom-cursor {
+position: fixed;
+width: 20px; height: 20px;
+border: 2px solid var(--gold);
+border-radius: 50%;
+pointer-events: none;
+z-index: 99998;
+transition: transform 0.15s ease, opacity 0.15s ease;
+mix-blend-mode: difference;
+}
+.custom-cursor-dot {
+position: fixed;
+width: 4px; height: 4px;
+background: var(--gold);
+border-radius: 50%;
+pointer-events: none;
+z-index: 99998;
+}
+@media (max-width: 768px) {
+.custom-cursor, .custom-cursor-dot { display: none; }
+}
+
+/* ===== THREE.JS CANVAS ===== */
+#three-canvas {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+z-index: 0;
+pointer-events: none;
+}
+
+/* ===== NAV ===== */
+.nav-main {
+position: fixed;
+top: 0; left: 0;
+width: 100%;
+z-index: 1000;
+padding: 20px 40px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+transition: all 0.5s ease;
+}
+.nav-main.scrolled {
+background: rgba(10, 22, 40, 0.9);
+backdrop-filter: blur(20px);
+border-bottom: 1px solid var(--glass-border);
+padding: 14px 40px;
+}
+.nav-logo {
+font-family: 'Playfair Display', serif;
+font-size: 1.5rem;
+font-weight: 700;
+color: var(--gold);
+letter-spacing: 6px;
+text-transform: uppercase;
+text-decoration: none;
+}
+.nav-links {
+display: flex;
+gap: 32px;
+align-items: center;
+}
+.nav-links a {
+color: var(--silver);
+text-decoration: none;
+font-size: 0.8rem;
+letter-spacing: 2px;
+text-transform: uppercase;
+transition: color 0.3s ease;
+font-weight: 500;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+color: var(--navy) !important;
+padding: 10px 24px;
+border-radius: 30px;
+font-weight: 700 !important;
+letter-spacing: 1px !important;
+transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+.nav-cta:hover {
+transform: scale(1.05);
+box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+}
+.mobile-menu-btn {
+display: none;
+flex-direction: column;
+gap: 5px;
+background: none;
+border: none;
+cursor: pointer;
+padding: 5px;
+}
+.mobile-menu-btn span {
+display: block;
+width: 24px;
+height: 2px;
+background: var(--gold);
+transition: all 0.3s ease;
+}
+.mobile-nav {
+display: none;
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background: rgba(10, 22, 40, 0.98);
+backdrop-filter: blur(30px);
+z-index: 999;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 30px;
+}
+.mobile-nav.active { display: flex; }
+.mobile-nav a {
+color: var(--white);
+text-decoration: none;
+font-size: 1.5rem;
+letter-spacing: 4px;
+text-transform: uppercase;
+font-weight: 300;
+transition: color 0.3s ease;
+}
+.mobile-nav a:hover { color: var(--gold); }
+.mobile-nav-close {
+position: absolute;
+top: 25px; right: 30px;
+background: none;
+border: none;
+color: var(--gold);
+font-size: 2rem;
+cursor: pointer;
+}
+
+@media (max-width: 900px) {
+.nav-links { display: none; }
+.mobile-menu-btn { display: flex; }
+.nav-main { padding: 16px 20px; }
+}
+
+/* ===== HERO ===== */
+.hero {
+position: relative;
+min-height: 100vh;
+display: flex;
+align-items: center;
+overflow: hidden;
+z-index: 1;
+}
+.hero-content {
+display: flex;
+align-items: center;
+justify-content: space-between;
+width: 100%;
+max-width: 1400px;
+margin: 0 auto;
+padding: 120px 60px 80px;
+gap: 60px;
+}
+.hero-text {
+flex: 1;
+z-index: 2;
+}
+.hero-badge {
+display: inline-block;
+padding: 8px 20px;
+border: 1px solid var(--gold);
+border-radius: 30px;
+font-size: 0.7rem;
+letter-spacing: 4px;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 30px;
+}
+.hero-title {
+font-family: 'Playfair Display', serif;
+font-size: clamp(3rem, 6vw, 5.5rem);
+font-weight: 800;
+line-height: 1.05;
+margin-bottom: 24px;
+background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 50%, var(--gold) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.hero-subtitle {
+font-size: 1.1rem;
+color: var(--silver);
+line-height: 1.8;
+margin-bottom: 40px;
+font-weight: 300;
+max-width: 500px;
+}
+.hero-buttons {
+display: flex;
+gap: 16px;
+flex-wrap: wrap;
+}
+.btn-primary {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+padding: 16px 40px;
+background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+color: var(--navy);
+font-weight: 700;
+font-size: 0.85rem;
+letter-spacing: 2px;
+text-transform: uppercase;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+text-decoration: none;
+transition: all 0.4s ease;
+}
+.btn-primary:hover {
+transform: translateY(-3px);
+box-shadow: 0 15px 40px rgba(201,168,76,0.35);
+}
+.btn-secondary {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+padding: 16px 40px;
+background: transparent;
+color: var(--white);
+font-weight: 500;
+font-size: 0.85rem;
+letter-spacing: 2px;
+text-transform: uppercase;
+border: 1px solid var(--glass-border);
+border-radius: 50px;
+cursor: pointer;
+text-decoration: none;
+transition: all 0.4s ease;
+backdrop-filter: blur(10px);
+}
+.btn-secondary:hover {
+border-color: var(--gold);
+color: var(--gold);
+transform: translateY(-3px);
+}
+.hero-image-container {
+flex: 1;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+z-index: 2;
+}
+.hero-image-wrapper {
+position: relative;
+width: 100%;
+max-width: 520px;
+}
+.hero-image {
+width: 100%;
+border-radius: 20px;
+position: relative;
+z-index: 2;
+filter: drop-shadow(0 30px 60px rgba(201,168,76,0.2));
+animation: heroFloat 6s ease-in-out infinite;
+}
+.hero-glow {
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+width: 110%;
+height: 110%;
+background: radial-gradient(ellipse, rgba(201,168,76,0.15) 0%, transparent 70%);
+border-radius: 50%;
+z-index: 1;
+animation: glowPulse 4s ease-in-out infinite;
+}
+.hero-ring {
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+border: 1px solid rgba(201,168,76,0.15);
+border-radius: 50%;
+animation: ringExpand 8s ease-in-out infinite;
+}
+.hero-ring:nth-child(2) { width: 120%; height: 120%; animation-delay: 1s; }
+.hero-ring:nth-child(3) { width: 140%; height: 140%; animation-delay: 2s; }
+.hero-ring:nth-child(4) { width: 160%; height: 160%; animation-delay: 3s; }
+
+@keyframes heroFloat {
+0%, 100% { transform: translateY(0px) rotate(0deg); }
+33% { transform: translateY(-15px) rotate(0.5deg); }
+66% { transform: translateY(-8px) rotate(-0.5deg); }
+}
+@keyframes glowPulse {
+0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+@keyframes ringExpand {
+0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+50% { opacity: 0.1; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.scroll-indicator {
+position: absolute;
+bottom: 40px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+z-index: 2;
+animation: scrollBounce 2s ease-in-out infinite;
+}
+.scroll-indicator span {
+font-size: 0.65rem;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(--silver);
+}
+.scroll-line {
+width: 1px;
+height: 40px;
+background: linear-gradient(to bottom, var(--gold), transparent);
+animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+0%, 100% { transform: translateX(-50%) translateY(0); }
+50% { transform: translateX(-50%) translateY(8px); }
+}
+@keyframes scrollLine {
+0% { opacity: 1; }
+50% { opacity: 0.3; }
+100% { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+.hero-content {
+flex-direction: column-reverse;
+padding: 120px 24px 60px;
+text-align: center;
+gap: 40px;
+}
+.hero-subtitle { margin-left: auto; margin-right: auto; }
+.hero-buttons { justify-content: center; }
+.hero-image-wrapper { max-width: 320px; }
+}
+
+/* ===== SECTION STYLES ===== */
+.section {
+position: relative;
+z-index: 1;
+padding: 120px 20px;
+}
+.section-inner {
+max-width: 1200px;
+margin: 0 auto;
+}
+.section-label {
+display: inline-block;
+padding: 6px 18px;
+border: 1px solid var(--gold);
+border-radius: 30px;
+font-size: 0.65rem;
+letter-spacing: 4px;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 16px;
+}
+.section-title {
+font-family: 'Playfair Display', serif;
+font-size: clamp(2rem, 4vw, 3.2rem);
+font-weight: 700;
+margin-bottom: 16px;
+background: linear-gradient(135deg, var(--white), var(--gold-light));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.section-subtitle {
+font-size: 1rem;
+color: var(--silver);
+line-height: 1.8;
+max-width: 600px;
+font-weight: 300;
+}
+.section-divider {
+width: 60px;
+height: 2px;
+background: linear-gradient(90deg, var(--gold), var(--gold-light));
+margin: 20px 0;
+}
+
+/* ===== GLASS CARD ===== */
+.glass-card {
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+border: 1px solid var(--glass-border);
+border-radius: 20px;
+padding: 36px;
+transition: all 0.5s ease;
+position: relative;
+overflow: hidden;
+}
+.glass-card::before {
+content: '';
+position: absolute;
+top: 0; left: -100%;
+width: 100%; height: 100%;
+background: linear-gradient(90deg, transparent, rgba(201,168,76,0.05), transparent);
+transition: left 0.7s ease;
+}
+.glass-card:hover::before { left: 100%; }
+.glass-card:hover {
+border-color: rgba(201,168,76,0.3);
+transform: translateY(-5px);
+box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 40px rgba(201,168,76,0.05);
+}
+
+/* ===== ARABIC SECTION ===== */
+.arabic-section {
+direction: rtl;
+text-align: right;
+background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 50%, var(--navy) 100%);
+}
+.arabic-title {
+font-family: 'Tajawal', sans-serif;
+font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+font-weight: 800;
+margin-bottom: 16px;
+background: linear-gradient(135deg, var(--white), var(--gold));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.arabic-text {
+font-family: 'Tajawal', sans-serif;
+font-size: 1.1rem;
+line-height: 2;
+color: var(--silver);
+}
+.arabic-card {
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+border: 1px solid var(--glass-border);
+border-radius: 20px;
+padding: 32px;
+transition: all 0.5s ease;
+direction: rtl;
+text-align: right;
+}
+.arabic-card:hover {
+border-color: rgba(201,168,76,0.3);
+transform: translateY(-5px);
+box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.arabic-card-icon {
+width: 56px; height: 56px;
+background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+border-radius: 16px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.5rem;
+margin-bottom: 20px;
+}
+.arabic-card h3 {
+font-family: 'Tajawal', sans-serif;
+font-size: 1.3rem;
+font-weight: 700;
+margin-bottom: 10px;
+color: var(--white);
+}
+.arabic-card p {
+font-family: 'Tajawal', sans-serif;
+color: var(--silver);
+line-height: 1.8;
+font-size: 0.95rem;
+}
+
+/* ===== FEATURES ===== */
+.feature-icon {
+width: 60px; height: 60px;
+background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.05));
+border: 1px solid rgba(201,168,76,0.2);
+border-radius: 16px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.5rem;
+margin-bottom: 20px;
+transition: all 0.4s ease;
+}
+.glass-card:hover .feature-icon {
+background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+border-color: var(--gold);
+transform: scale(1.1) rotate(5deg);
+}
+
+/* ===== SHOWCASE ===== */
+.showcase-section {
+position: relative;
+overflow: hidden;
+background: radial-gradient(ellipse at center, var(--navy-light) 0%, var(--navy) 70%);
+}
+.showcase-image-container {
+position: relative;
+max-width: 600px;
+margin: 60px auto 0;
+}
+.showcase-image {
+width: 100%;
+border-radius: 24px;
+filter: drop-shadow(0 40px 80px rgba(201,168,76,0.2));
+animation: showcaseFloat 8s ease-in-out infinite;
+}
+.showcase-spotlight {
+position: absolute;
+top: -20%; left: 50%;
+transform: translateX(-50%);
+width: 200%;
+height: 60%;
+background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 60%);
+pointer-events: none;
+}
+@keyframes showcaseFloat {
+0%, 100% { transform: translateY(0) scale(1); }
+50% { transform: translateY(-20px) scale(1.02); }
+}
+
+/* ===== STATS ===== */
+.stat-card {
+text-align: center;
+padding: 40px 24px;
+}
+.stat-number {
+font-family: 'Playfair Display', serif;
+font-size: 3rem;
+font-weight: 800;
+background: linear-gradient(135deg, var(--gold), var(--gold-light));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 8px;
+}
+.stat-label {
+font-size: 0.8rem;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(--silver);
+}
+
+/* ===== WHY CHOOSE ===== */
+.comparison-item {
+display: flex;
+align-items: center;
+gap: 20px;
+padding: 24px 0;
+border-bottom: 1px solid var(--glass-border);
+}
+.comparison-icon {
+width: 44px; height: 44px;
+min-width: 44px;
+background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.05));
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+}
+.comparison-text h4 {
+font-size: 1rem;
+font-weight: 600;
+margin-bottom: 4px;
+}
+.comparison-text p {
+font-size: 0.85rem;
+color: var(--silver);
+line-height: 1.6;
+}
+
+/* ===== ORDER FORM ===== */
+.order-section {
+background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 50%, var(--navy) 100%);
+}
+.order-form-container {
+max-width: 700px;
+margin: 0 auto;
+}
+.form-group {
+margin-bottom: 24px;
+}
+.form-label {
+display: flex;
+justify-content: space-between;
+margin-bottom: 8px;
+font-size: 0.85rem;
+color: var(--silver);
+}
+.form-label .ar { font-family: 'Tajawal', sans-serif; }
+.form-input {
+width: 100%;
+padding: 16px 20px;
+background: var(--glass-bg);
+border: 1px solid var(--glass-border);
+border-radius: 14px;
+color: var(--white);
+font-size: 1rem;
+font-family: 'Inter', 'Tajawal', sans-serif;
+transition: all 0.3s ease;
+backdrop-filter: blur(10px);
+outline: none;
+}
+.form-input:focus {
+border-color: var(--gold);
+box-shadow: 0 0 20px rgba(201,168,76,0.1);
+}
+.form-input::placeholder {
+color: rgba(255,255,255,0.25);
+}
+textarea.form-input {
+min-height: 120px;
+resize: vertical;
+}
+.quantity-control {
+display: flex;
+align-items: center;
+gap: 0;
+}
+.qty-btn {
+width: 50px; height: 52px;
+background: var(--glass-bg);
+border: 1px solid var(--glass-border);
+color: var(--gold);
+font-size: 1.3rem;
+cursor: pointer;
+transition: all 0.3s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.qty-btn:first-child { border-radius: 14px 0 0 14px; }
+.qty-btn:last-child { border-radius: 0 14px 14px 0; }
+.qty-btn:hover { background: rgba(201,168,76,0.15); }
+.qty-input {
+width: 80px; height: 52px;
+background: var(--glass-bg);
+border: 1px solid var(--glass-border);
+border-left: none; border-right: none;
+color: var(--white);
+font-size: 1.1rem;
+text-align: center;
+font-family: 'Inter', sans-serif;
+outline: none;
+}
+.order-btn {
+width: 100%;
+padding: 18px;
+background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+color: var(--navy);
+font-size: 1rem;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+transition: all 0.4s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+font-family: 'Inter', 'Tajawal', sans-serif;
+}
+.order-btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 15px 40px rgba(201,168,76,0.35);
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonial-card {
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+border: 1px solid var(--glass-border);
+border-radius: 20px;
+padding: 36px;
+position: relative;
+transition: all 0.5s ease;
+}
+.testimonial-card:hover {
+border-color: rgba(201,168,76,0.3);
+transform: translateY(-5px);
+}
+.testimonial-stars {
+color: var(--gold);
+font-size: 1rem;
+margin-bottom: 16px;
+letter-spacing: 4px;
+}
+.testimonial-text {
+font-size: 1rem;
+line-height: 1.8;
+color: var(--silver);
+margin-bottom: 20px;
+font-style: italic;
+}
+.testimonial-author {
+display: flex;
+align-items: center;
+gap: 14px;
+}
+.testimonial-avatar {
+width: 48px; height: 48px;
+background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 700;
+color: var(--navy);
+font-size: 1rem;
+}
+.testimonial-info h4 {
+font-size: 0.95rem;
+font-weight: 600;
+}
+.testimonial-info p {
+font-size: 0.8rem;
+color: var(--silver);
+}
+
+/* ===== FAQ ===== */
+.faq-item {
+border: 1px solid var(--glass-border);
+border-radius: 16px;
+margin-bottom: 12px;
+overflow: hidden;
+transition: all 0.3s ease;
+background: var(--glass-bg);
+backdrop-filter: blur(10px);
+}
+.faq-item.active {
+border-color: rgba(201,168,76,0.3);
+}
+.faq-question {
+padding: 20px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+.faq-question:hover { background: rgba(201,168,76,0.03); }
+.faq-question h4 {
+font-size: 0.95rem;
+font-weight: 500;
+flex: 1;
+padding-right: 16px;
+}
+.faq-toggle {
+width: 32px; height: 32px;
+min-width: 32px;
+border-radius: 50%;
+background: rgba(201,168,76,0.1);
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--gold);
+transition: all 0.3s ease;
+font-size: 1.2rem;
+}
+.faq-item.active .faq-toggle {
+transform: rotate(45deg);
+background: var(--gold);
+color: var(--navy);
+}
+.faq-answer {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.4s ease;
+}
+.faq-answer-inner {
+padding: 0 24px 20px;
+color: var(--silver);
+line-height: 1.8;
+font-size: 0.9rem;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+position: relative;
+z-index: 1;
+border-top: 1px solid var(--glass-border);
+padding: 60px 20px 30px;
+background: rgba(10, 22, 40, 0.8);
+backdrop-filter: blur(20px);
+}
+.footer-inner {
+max-width: 1200px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 2fr 1fr 1fr;
+gap: 60px;
+margin-bottom: 40px;
+}
+.footer-brand h3 {
+font-family: 'Playfair Display', serif;
+font-size: 1.5rem;
+color: var(--gold);
+letter-spacing: 6px;
+text-transform: uppercase;
+margin-bottom: 16px;
+}
+.footer-brand p {
+color: var(--silver);
+font-size: 0.9rem;
+line-height: 1.8;
+max-width: 350px;
+}
+.footer-links h4 {
+font-size: 0.75rem;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 20px;
+}
+.footer-links a {
+display: block;
+color: var(--silver);
+text-decoration: none;
+font-size: 0.85rem;
+padding: 6px 0;
+transition: color 0.3s ease;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-social {
+display: flex;
+gap: 12px;
+margin-top: 20px;
+}
+.footer-social a {
+width: 40px; height: 40px;
+border: 1px solid var(--glass-border);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--silver);
+text-decoration: none;
+transition: all 0.3s ease;
+font-size: 0.9rem;
+}
+.footer-social a:hover {
+border-color: var(--gold);
+color: var(--gold);
+transform: translateY(-3px);
+}
+.footer-bottom {
+max-width: 1200px;
+margin: 0 auto;
+padding-top: 30px;
+border-top: 1px solid var(--glass-border);
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 16px;
+}
+.footer-bottom p {
+font-size: 0.8rem;
+color: var(--silver);
+}
+@media (max-width: 768px) {
+.footer-inner {
+grid-template-columns: 1fr;
+gap: 40px;
+}
+.footer-bottom {
+flex-direction: column;
+text-align: center;
+}
+}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+.reveal-left {
+opacity: 0;
+transform: translateX(-60px);
+transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal-left.active {
+opacity: 1;
+transform: translateX(0);
+}
+.reveal-right {
+opacity: 0;
+transform: translateX(60px);
+transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal-right.active {
+opacity: 1;
+transform: translateX(0);
+}
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+.delay-6 { transition-delay: 0.6s; }
+
+/* ===== PARTICLE OVERLAY ===== */
+.particles-overlay {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none;
+z-index: 0;
+}
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+position: fixed;
+bottom: 30px;
+right: 30px;
+width: 48px; height: 48px;
+background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+border: none;
+border-radius: 50%;
+color: var(--navy);
+font-size: 1.2rem;
+cursor: pointer;
+z-index: 100;
+opacity: 0;
+visibility: hidden;
+transition: all 0.4s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 8px 25px rgba(201,168,76,0.3);
+}
+.back-to-top.visible {
+opacity: 1;
+visibility: visible;
+}
+.back-to-top:hover {
+transform: translateY(-4px);
+box-shadow: 0 12px 35px rgba(201,168,76,0.4);
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+<div class="loader-logo">Magnesium</div>
+<div class="loader-bar-container"><div class="loader-bar"></div></div>
+<div class="loader-text">Loading Premium Experience</div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="custom-cursor" id="cursor"></div>
+<div class="custom-cursor-dot" id="cursorDot"></div>
+
+<!-- THREE.JS CANVAS -->
+<canvas id="three-canvas"></canvas>
+
+<!-- NAVIGATION -->
+<nav class="nav-main" id="navbar">
+<a href="#" class="nav-logo">Magnesium</a>
+<div class="nav-links">
+<a href="#arabic">المنتج</a>
+<a href="#features">Features</a>
+<a href="#showcase">Showcase</a>
+<a href="#order" class="nav-cta">Order Now</a>
+</div>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+<span></span><span></span><span></span>
+</button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+<button class="mobile-nav-close" id="mobileNavClose">✕</button>
+<a href="#arabic" onclick="closeMobileNav()">المنتج</a>
+<a href="#features" onclick="closeMobileNav()">Features</a>
+<a href="#showcase" onclick="closeMobileNav()">Showcase</a>
+<a href="#benefits" onclick="closeMobileNav()">Benefits</a>
+<a href="#order" onclick="closeMobileNav()">Order Now</a>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" id="hero">
+<div class="hero-content">
+<div class="hero-text">
+<div class="hero-badge" id="heroBadge">Premium Supplement</div>
+<h1 class="hero-title" id="heroTitle">Magnesium</h1>
+<p class="hero-subtitle" id="heroSubtitle">
+Experience the pinnacle of wellness with our pharmaceutical-grade magnesium supplement.
+Crafted for those who demand excellence in every aspect of life.
+</p>
+<div class="hero-buttons" id="heroButtons">
+<a href="#order" class="btn-primary">
+<span>اطلب الآن</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</a>
+<a href="#arabic" class="btn-secondary">
+<span>Discover More</span>
+</a>
+</div>
+</div>
+<div class="hero-image-container" id="heroImageContainer">
+<div class="hero-image-wrapper" id="heroImageWrapper">
+<div class="hero-glow"></div>
+<div class="hero-ring"></div>
+<div class="hero-ring"></div>
+<div class="hero-ring"></div>
+<img src="https://i.imgur.com/oHmKLG9.jpeg" alt="Magnesium Premium Supplement" class="hero-image" id="heroImage">
+</div>
+</div>
+</div>
+<div class="scroll-indicator">
+<span>Scroll</span>
+<div class="scroll-line"></div>
+</div>
+</section>
+
+<!-- ===== ARABIC SECTION (FIRST) ===== -->
+<section class="section arabic-section" id="arabic">
+<div class="section-inner">
+<div class="reveal" style="text-align: center; direction: rtl; margin-bottom: 60px;">
+<div class="section-label" style="font-family: 'Tajawal', sans-serif;">المنتج الفاخر</div>
+<h2 class="arabic-title">مغنيسيوم</h2>
+<div class="section-divider" style="margin: 20px auto;"></div>
+<p class="arabic-text" style="max-width: 700px; margin: 0 auto;">
+مكمل غذائي فاخر من المغنيسيوم عالي الجودة، مصمم خصيصاً لتعزيز صحتك وحيويتك اليومية.
+يحتوي على أنقى أشكال المغنيسيوم القابلة للامتصاص، مما يضمن لك أقصى استفادة من كل جرعة.
+منتج طبيعي ١٠٠٪ بدون أي إضافات صناعية.
+</p>
+</div>
+
+<!-- Arabic Feature Cards -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; direction: rtl;">
+<div class="arabic-card reveal delay-1">
+<div class="arabic-card-icon">💎</div>
+<h3>جودة فائقة</h3>
+<p>مصنوع من أجود المكونات الطبيعية بمعايير عالمية صارمة لضمان أعلى مستويات النقاء والفعالية</p>
+</div>
+<div class="arabic-card reveal delay-2">
+<div class="arabic-card-icon">⚡</div>
+<h3>امتصاص سريع</h3>
+<p>تركيبة متطورة تضمن امتصاص المغنيسيوم بسرعة وفعالية قصوى في الجسم</p>
+</div>
+<div class="arabic-card reveal delay-3">
+<div class="arabic-card-icon">🛡️</div>
+<h3>صحة متكاملة</h3>
+<p>يدعم صحة العظام والعضلات والأعصاب والقلب ويعزز الطاقة والنشاط اليومي</p>
+</div>
+<div class="arabic-card reveal delay-4">
+<div class="arabic-card-icon">🌿</div>
+<h3>طبيعي ١٠٠٪</h3>
+<p>خالٍ من المواد الحافظة والملونات الصناعية، منتج نقي وطبيعي بالكامل</p>
+</div>
+<div class="arabic-card reveal delay-5">
+<div class="arabic-card-icon">🧬</div>
+<h3>مختبر علمياً</h3>
+<p>تم اختبار المنتج في مختبرات معتمدة لضمان السلامة والجودة والفعالية</p>
+</div>
+<div class="arabic-card reveal delay-6">
+<div class="arabic-card-icon">✨</div>
+<h3>نتائج مضمونة</h3>
+<p>آلاف العملاء الراضين يشهدون على فعالية المنتج وتأثيره الإيجابي على حياتهم</p>
+</div>
+</div>
+
+<!-- Arabic Benefits -->
+<div style="margin-top: 80px; direction: rtl; text-align: center;" class="reveal">
+<div class="section-label" style="font-family: 'Tajawal', sans-serif;">الفوائد</div>
+<h2 class="arabic-title" style="font-size: clamp(1.8rem, 3vw, 2.5rem);">فوائد المغنيسيوم</h2>
+<div class="section-divider" style="margin: 20px auto;"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 40px; direction: rtl;">
+<div class="glass-card reveal delay-1" style="text-align: center; direction: rtl;">
+<div style="font-size: 2.5rem; margin-bottom: 12px;">💪</div>
+<h3 style="font-family: 'Tajawal', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">تقوية العضلات</h3>
+<p style="font-family: 'Tajawal', sans-serif; color: var(--silver); font-size: 0.85rem; line-height: 1.7;">يساعد في بناء وتقوية العضلات ومنع التشنجات العضلية</p>
+</div>
+<div class="glass-card reveal delay-2" style="text-align: center; direction: rtl;">
+<div style="font-size: 2.5rem; margin-bottom: 12px;">🧠</div>
+<h3 style="font-family: 'Tajawal', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">صحة الدماغ</h3>
+<p style="font-family: 'Tajawal', sans-serif; color: var(--silver); font-size: 0.85rem; line-height: 1.7;">يعزز التركيز والذاكرة ويحسن الأداء العقلي</p>
+</div>
+<div class="glass-card reveal delay-3" style="text-align: center; direction: rtl;">
+<div style="font-size: 2.5rem; margin-bottom: 12px;">❤️</div>
+<h3 style="font-family: 'Tajawal', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">صحة القلب</h3>
+<p style="font-family: 'Tajawal', sans-serif; color: var(--silver); font-size: 0.85rem; line-height: 1.7;">يدعم صحة القلب والأوعية الدموية وينظم ضغط الدم</p>
+</div>
+<div class="glass-card reveal delay-4" style="text-align: center; direction: rtl;">
+<div style="font-size: 2.5rem; margin-bottom: 12px;">😴</div>
+<h3 style="font-family: 'Tajawal', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">نوم أفضل</h3>
+<p style="font-family: 'Tajawal', sans-serif; color: var(--silver); font-size: 0.85rem; line-height: 1.7;">يحسن جودة النوم ويساعد على الاسترخاء العميق</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== ENGLISH SECTION (SECOND) ===== -->
+<section class="section" id="english" style="background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy) 100%);">
+<div class="section-inner">
+<div style="text-align: center; margin-bottom: 60px;" class="reveal">
+<div class="section-label">The Product</div>
+<h2 class="section-title">Magnesium</h2>
+<div class="section-divider" style="margin: 20px auto;"></div>
+<p class="section-subtitle" style="margin: 0 auto;">
+A pharmaceutical-grade magnesium supplement designed for peak performance and optimal health.
+Formulated with the highest bioavailability for maximum absorption and unparalleled efficacy.
+</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 60px;">
+<div class="glass-card reveal delay-1">
+<h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; color: var(--gold-light);">Superior Bioavailability</h3>
+<p style="color: var(--silver); line-height: 1.8; font-size: 0.9rem;">
+Our advanced chelation technology ensures maximum absorption, delivering magnesium directly where your body needs it most. Experience the difference of true bioavailability.
+</p>
+</div>
+<div class="glass-card reveal delay-2">
+<h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; color: var(--gold-light);">Pure & Natural</h3>
+<p style="color: var(--silver); line-height: 1.8; font-size: 0.9rem;">
+100% natural ingredients with zero artificial additives, fillers, or preservatives. Every capsule contains nothing but pure, pharmaceutical-grade magnesium.
+</p>
+</div>
+<div class="glass-card reveal delay-3">
+<h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; color: var(--gold-light);">Clinically Proven</h3>
+<p style="color: var(--silver); line-height: 1.8; font-size: 0.9rem;">
+Backed by extensive clinical research and third-party testing. Every batch is verified for potency, purity, and safety by independent laboratories.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section class="section" id="features">
+<div class="section-inner">
+<div style="text-align: center; margin-bottom: 60px;" class="reveal">
+<div class="section-label">Features</div>
+<h2 class="section-title">Why It's Different</h2>
+<div class="section-divider" style="margin: 20px auto;"></div>
+<p class="section-subtitle" style="margin: 0 auto;">
+Every detail has been meticulously crafted to deliver an unparalleled supplement experience.
+</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+<div class="glass-card reveal delay-1">
+<div class="feature-icon">🔬</div>
+<h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;">Lab Tested Purity</h3>
+<p style="color: var(--silver); font-size: 0.88rem; line-height: 1.7;">Every batch undergoes rigorous third-party testing to ensure 99.9% purity and pharmaceutical-grade quality standards.</p>
+</div>
+<div class="glass-card reveal delay-2">
+<div class="feature-icon">⚡</div>
+<h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;">Rapid Absorption</h3>
+<p style="color: var(--silver); font-size: 0.88rem; line-height: 1.7;">Advanced chelated formula absorbs up to 3x faster than standard magnesium oxide supplements on the market.</p>
+</div>
+<div class="glass-card reveal delay-3">
+<div class="feature-icon">🌱</div>
+<h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;">100% Natural</h3>
+<p style="color: var(--silver); font-size: 0.88rem; line-height: 1.7;">Sourced from the finest natural ingredients. Free from GMOs, gluten, soy, dairy, and all artificial additives.</p>
+</div>
+<div class="glass-card reveal delay-4">
+<div class="feature-icon">💊</div>
+<h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;">Optimal Dosage</h3>
+<p style="color: var(--silver); font-size: 0.88rem; line-height: 1.7;">Precisely formulated with the clinically recommended daily dosage for maximum health benefits without excess.</p>
+</div>
+<div class="glass-card reveal delay-5">
+<div class="feature-icon">🏆</div>
+<h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;">Award Winning</h3>
+<p style="color: var(--silver); font-size: 0.88rem; line-height: 1.7;">Recognized by leading health organizations for excellence in supplement innovation and manufacturing quality.</p>
+</div>
+<div class="glass-card reveal delay-6">
+<div class="feature-icon">♻️</div>
+<h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;">Eco-Friendly</h3>
+<p style="color: var(--silver); font-size: 0.88rem; line-height: 1.7;">Sustainably sourced and packaged in recyclable materials. Good for your health and good for the planet.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== PRODUCT SHOWCASE ===== -->
+<section class="section showcase-section" id="showcase">
+<div class="section-inner" style="text-align: center;">
+<div class="reveal">
+<div class="section-label">Showcase</div>
+<h2 class="section-title">Pure Excellence</h2>
+<div class="section-divider" style="margin: 20px auto;"></div>
+<p class="section-subtitle" style="margin: 0 auto;">
+Witness the craftsmanship that goes into every bottle.
+</p>
+</div>
+<div class="showcase-image-container reveal" id="showcaseContainer">
+<div class="showcase-spotlight"></div>
+<img src="https://i.imgur.com/oHmKLG9.jpeg" alt="Magnesium Showcase" class="showcase-image" id="showcaseImage">
+</div>
+</div>
+</section>
+
+<!-- ===== BENEFITS / STATS ===== -->
+<section class="section" id="benefits" style="background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 50%, var(--navy) 100%);">
+<div class="section-inner">
+<div style="text-align: center; margin-bottom: 60px;" class="reveal">
+<div class="section-label">Benefits</div>
+<h2 class="section-title">Proven Results</h2>
+<div class="section-divider" style="margin: 20px auto;"></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 60px;">
+<div class="glass-card stat-card reveal delay-1">
+<div class="stat-number" data-count="99">0%</div>
+<div class="stat-label">Purity Level</div>
+</div>
+<div class="glass-card stat-card reveal delay-2">
+<div class="stat-number" data-count="3">0x</div>
+<div class="stat-label">Better Absorption</div>
+</div>
+<div class="glass-card stat-card reveal delay-3">
+<div class="stat-number" data-count="50000">0+</div>
+<div class="stat-label">Happy Customers</div>
+</div>
+<div class="glass-card stat-card reveal delay-4">
+<div class="stat-number" data-count="100">0%</div>
+<div class="stat-label">Natural</div>
+</div>
+</div>
+
+<!-- Why Choose -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 40px;">
+<div class="reveal">
+<h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 30px; color: var(--gold-light);">Why Choose Magnesium?</h3>
+<div class="comparison-item">
+<div class="comparison-icon">✓</div>
+<div class="comparison-text">
+<h4>Highest Bioavailability</h4>
+<p>Chelated magnesium glycinate for superior absorption compared to oxide forms.</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-icon">✓</div>
+<div class="comparison-text">
+<h4>Zero Artificial Additives</h4>
+<p>No fillers, binders, or synthetic ingredients. Just pure magnesium.</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-icon">✓</div>
+<div class="comparison-text">
+<h4>Third-Party Verified</h4>
+<p>Independently tested and certified for purity, potency, and safety.</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-icon">✓</div>
+<div class="comparison-text">
+<h4>Gentle on Stomach</h4>
+<p>Specially formulated to minimize digestive discomfort often associated with magnesium.</p>
+</div>
+</div>
+<div class="comparison-item" style="border-bottom: none;">
+<div class="comparison-icon">✓</div>
+<div class="comparison-text">
+<h4>Sustainable & Ethical</h4>
+<p>Responsibly sourced ingredients with eco-friendly packaging.</p>
+</div>
+</div>
+</div>
+<div class="reveal delay-2" style="display: flex; align-items: center; justify-content: center;">
+<img src="https://i.imgur.com/oHmKLG9.jpeg" alt="Magnesium Product" style="max-width: 380px; width: 100%; border-radius: 20px; filter: drop-shadow(0 20px 40px rgba(201,168,76,0.15)); animation: heroFloat 7s ease-in-out infinite;">
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== ORDER FORM ===== -->
+<section class="section order-section" id="order">
+<div class="section-inner">
+<div style="text-align: center; margin-bottom: 50px;" class="reveal">
+<div class="section-label">Order</div>
+<h2 class="section-title">اطلب الآن | Order Now</h2>
+<div class="section-divider" style="margin: 20px auto;"></div>
+<p class="section-subtitle" style="margin: 0 auto;">
+Complete the form below to place your order via WhatsApp.
+</p>
+</div>
+
+<div class="order-form-container">
+<div class="glass-card reveal" style="padding: 48px;">
+<!-- Product Preview -->
+<div style="display: flex; align-items: center; gap: 20px; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--glass-border);">
+<img src="https://i.imgur.com/oHmKLG9.jpeg" alt="Product" style="width: 80px; height: 80px; border-radius: 14px; object-fit: cover;">
+<div>
+<h3 style="font-size: 1.2rem; font-weight: 700;">Magnesium</h3>
+<p style="color: var(--gold); font-size: 0.85rem; font-family: 'Tajawal', sans-serif;">مغنيسيوم | Premium Supplement</p>
+</div>
+</div>
+
+<form id="orderForm" onsubmit="submitOrder(event)">
+<!-- Quantity -->
+<div class="form-group">
+<div class="form-label">
+<span>Quantity</span>
+<span class="ar">العدد</span>
+</div>
+<div class="quantity-control">
+<button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+<input type="number" id="quantity" class="qty-input" value="1" min="1" max="99">
+<button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+</div>
+</div>
+
+<!-- Location -->
+<div class="form-group">
+<div class="form-label">
+<span>Location</span>
+<span class="ar">الموقع</span>
+</div>
+<input type="text" id="location" class="form-input" placeholder="Enter your delivery location / أدخل موقع التوصيل" required>
+</div>
+
+<!-- Note -->
+<div class="form-group">
+<div class="form-label">
+<span>Note</span>
+<span class="ar">ملاحظة</span>
+</div>
+<textarea id="note" class="form-input" placeholder="Any additional notes / أي ملاحظات إضافية"></textarea>
+</div>
+
+<button type="submit" class="order-btn">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.75.75 0 00.917.918l4.462-1.494A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.32-.726-6.006-1.957a.75.75 0 00-.598-.108l-3.2 1.07 1.072-3.202a.75.75 0 00-.109-.597A9.958 9.958 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+<span>اطلب الآن عبر واتساب | Order via WhatsApp</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section" id="testimonials">
+<div class="section-inner">
+<div style="text-align: center; margin-bottom: 60px;" class="reveal">
+<div class="section-label">Testimonials</div>
+<h2 class="section-title">What Our Clients Say</h2>
+<div class="section-divider" style="margin: 20px auto;"></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+<div class="testimonial-card reveal delay-1">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"The best magnesium supplement I've ever used. I feel the difference in my energy and sleep quality within the first week. Truly premium quality."</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">S</div>
+<div class="testimonial-info">
+<h4>Sarah M.</h4>
+<p>Verified Buyer</p>
+</div>
+</div>
+</div>
+<div class="testimonial-card reveal delay-2">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text" style="font-family: 'Tajawal', sans-serif; direction: rtl; text-align: right;">"منتج رائع جداً! لاحظت تحسن كبير في نومي وطاقتي اليومية. أنصح به بشدة لكل من يبحث عن مكمل مغنيسيوم عالي الجودة."</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">أ</div>
+<div class="testimonial-info">
+<h4 style="font-family: 'Tajawal', sans-serif;">أحمد ك.</h4>
+<p>عميل موثق</p>
+</div>
+</div>
+</div>
+<div class="testimonial-card reveal delay-3">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"I've tried many brands, but this one is on another level. No stomach issues, great absorption, and I can genuinely feel the benefits. Highly recommended!"</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">L</div>
+<div class="testimonial-info">
+<h4>Laura K.</h4>
+<p>Verified Buyer</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq" style="background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 50%, var(--navy) 100%);">
+<div class="section-inner">
+<div style="text-align: center; margin-bottom: 60px;" class="reveal">
+<div class="section-label">FAQ</div>
+<h2 class="section-title">الأسئلة الشائعة | Frequently Asked</h2>
+<div class="section-divider" style="margin: 20px auto;"></div>
+</div>
+
+<div style="max-width: 800px; margin: 0 auto;">
+<div class="faq-item reveal delay-1">
+<div class="faq-question" onclick="toggleFaq(this)">
+<h4>ما هي فوائد المغنيسيوم؟ | What are the benefits of magnesium?</h4>
+<div class="faq-toggle">+</div>
+</div>
+<div class="faq-answer">
+<div class="faq-answer-inner">
+يدعم المغنيسيوم أكثر من 300 تفاعل إنزيمي في الجسم. يساعد في صحة العظام، والعضلات، والأعصاب، ونظام المناعة، وتنظيم مستويات السكر في الدم.
+<br><br>
+Magnesium supports over 300 enzymatic reactions in the body. It helps with bone health, muscle function, nerve function, immune support, and blood sugar regulation.
+</div>
+</div>
+</div>
+
+<div class="faq-item reveal delay-2">
+<div class="faq-question" onclick="toggleFaq(this)">
+<h4>كيف أتناول المنتج؟ | How should I take it?</h4>
+<div class="faq-toggle">+</div>
+</div>
+<div class="faq-answer">
+<div class="faq-answer-inner">
+تناول كبسولة واحدة يومياً مع كوب من الماء، ويفضل في المساء قبل النوم للحصول على أفضل النتائج.
+<br><br>
+Take one capsule daily with a glass of water, preferably in the evening before bed for optimal results.
+</div>
+</div>
+</div>
+
+<div class="faq-item reveal delay-3">
+<div class="faq-question" onclick="toggleFaq(this)">
+<h4>هل المنتج آمن؟ | Is the product safe?</h4>
+<div class="faq-toggle">+</div>
+</div>
+<div class="faq-answer">
+<div class="faq-answer-inner">
+نعم، المنتج طبيعي 100% ومختبر في مختبرات معتمدة. ومع ذلك، يُنصح باستشارة الطبيب في حال كنت تتناول أدوية أخرى.
+<br><br>
+Yes, the product is 100% natural and lab-tested. However, consult your physician if you are taking other medications.
+</div>
+</div>
+</div>
+
+<div class="faq-item reveal delay-4">
+<div class="faq-question" onclick="toggleFaq(this)">
+<h4>كيف يتم التوصيل؟ | How is delivery handled?</h4>
+<div class="faq-toggle">+</div>
+</div>
+<div class="faq-answer">
+<div class="faq-answer-inner">
+يتم الطلب عبر واتساب وسيتم التنسيق معك لتوصيل المنتج إلى موقعك المحدد بأسرع وقت ممكن.
+<br><br>
+Orders are placed via WhatsApp and our team will coordinate delivery to your specified location as quickly as possible.
+</div>
+</div>
+</div>
+
+<div class="faq-item reveal delay-5">
+<div class="faq-question" onclick="toggleFaq(this)">
+<h4>هل يوجد ضمان؟ | Is there a guarantee?</h4>
+<div class="faq-toggle">+</div>
+</div>
+<div class="faq-answer">
+<div class="faq-answer-inner">
+نعم، نقدم ضمان الرضا الكامل. إذا لم تكن راضياً عن المنتج، تواصل معنا وسنجد الحل المناسب.
+<br><br>
+Yes, we offer a full satisfaction guarantee. If you're not satisfied with the product, contact us and we'll find the right solution.
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+<div class="footer-inner">
+<div class="footer-brand">
+<h3>Magnesium</h3>
+<p>Premium health supplement crafted for those who demand excellence. Your journey to optimal health starts here.</p>
+<div class="footer-social">
+<a href="#" aria-label="Instagram">📷</a>
+<a href="#" aria-label="Facebook">📘</a>
+<a href="#" aria-label="Twitter">🐦</a>
+<a href="#" aria-label="TikTok">🎵</a>
+</div>
+</div>
+<div class="footer-links">
+<h4>Quick Links</h4>
+<a href="#arabic">المنتج</a>
+<a href="#features">Features</a>
+<a href="#showcase">Showcase</a>
+<a href="#benefits">Benefits</a>
+<a href="#order">Order Now</a>
+</div>
+<div class="footer-links">
+<h4>Support</h4>
+<a href="#faq">FAQ</a>
+<a href="#order">Contact Us</a>
+<a href="#">Shipping Policy</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2025 Magnesium. All rights reserved.</p>
+<p style="color: var(--gold); font-size: 0.75rem; letter-spacing: 2px;">CRAFTED WITH EXCELLENCE</p>
+</div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+// ===== LOADING SCREEN =====
+window.addEventListener('load', () => {
+setTimeout(() => {
+document.getElementById('loader').classList.add('hidden');
+initHeroAnimations();
+}, 2800);
+});
+
+// ===== CUSTOM CURSOR =====
+const cursor = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = 0, mouseY = 0;
+let cursorX = 0, cursorY = 0;
+
+document.addEventListener('mousemove', (e) => {
+mouseX = e.clientX;
+mouseY = e.clientY;
+cursorDot.style.left = mouseX - 2 + 'px';
+cursorDot.style.top = mouseY - 2 + 'px';
+});
+
+function animateCursor() {
+cursorX += (mouseX - cursorX) * 0.12;
+cursorY += (mouseY - cursorY) * 0.12;
+cursor.style.left = cursorX - 10 + 'px';
+cursor.style.top = cursorY - 10 + 'px';
+requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, button, .glass-card, .arabic-card, .faq-question').forEach(el => {
+el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(2)');
+el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+});
+
+// ===== THREE.JS BACKGROUND =====
+(function initThreeJS() {
+const canvas = document.getElementById('three-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 30;
+
+// Particles
+const particlesGeometry = new THREE.BufferGeometry();
+const count = 1200;
+const positions = new Float32Array(count * 3);
+const colors = new Float32Array(count * 3);
+
+for (let i = 0; i < count * 3; i += 3) {
+positions[i] = (Math.random() - 0.5) * 80;
+positions[i + 1] = (Math.random() - 0.5) * 80;
+positions[i + 2] = (Math.random() - 0.5) * 80;
+// Gold-ish colors
+colors[i] = 0.78 + Math.random() * 0.2;
+colors[i + 1] = 0.66 + Math.random() * 0.15;
+colors[i + 2] = 0.3 + Math.random() * 0.1;
+}
+particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+const particlesMaterial = new THREE.PointsMaterial({
+size: 0.08,
+vertexColors: true,
+transparent: true,
+opacity: 0.6,
+blending: THREE.AdditiveBlending,
+});
+const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+scene.add(particles);
+
+// Floating Geometric Objects
+const geometries = [
+new THREE.IcosahedronGeometry(1.5, 0),
+new THREE.OctahedronGeometry(1.2, 0),
+new THREE.TorusGeometry(1, 0.3, 16, 32),
+new THREE.TetrahedronGeometry(1.3, 0),
+new THREE.DodecahedronGeometry(1.0, 0),
+];
+
+const floatingObjects = [];
+for (let i = 0; i < 8; i++) {
+const geo = geometries[i % geometries.length];
+const mat = new THREE.MeshPhongMaterial({
+color: new THREE.Color(0.78, 0.66, 0.3),
+transparent: true,
+opacity: 0.06,
+wireframe: true,
+});
+const mesh = new THREE.Mesh(geo, mat);
+mesh.position.set(
+(Math.random() - 0.5) * 50,
+(Math.random() - 0.5) * 50,
+(Math.random() - 0.5) * 30 - 10
+);
+mesh.userData = {
+rotSpeed: { x: Math.random() * 0.005, y: Math.random() * 0.005, z: Math.random() * 0.003 },
+floatSpeed: Math.random() * 0.3 + 0.1,
+floatOffset: Math.random() * Math.PI * 2,
+};
+scene.add(mesh);
+floatingObjects.push(mesh);
+}
+
+// Lights
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
+scene.add(ambientLight);
+
+const pointLight1 = new THREE.PointLight(0xC9A84C, 1.5, 60);
+pointLight1.position.set(10, 10, 10);
+scene.add(pointLight1);
+
+const pointLight2 = new THREE.PointLight(0x4A7BFF, 0.8, 60);
+pointLight2.position.set(-10, -10, 10);
+scene.add(pointLight2);
+
+let mx = 0, my = 0;
+document.addEventListener('mousemove', (e) => {
+mx = (e.clientX / window.innerWidth - 0.5) * 2;
+my = (e.clientY / window.innerHeight - 0.5) * 2;
+});
+
+let time = 0;
+function animate() {
+requestAnimationFrame(animate);
+time += 0.01;
+
+particles.rotation.y += 0.0003;
+particles.rotation.x += 0.0001;
+
+// Mouse parallax for camera
+camera.position.x += (mx * 3 - camera.position.x) * 0.02;
+camera.position.y += (-my * 3 - camera.position.y) * 0.02;
+camera.lookAt(scene.position);
+
+// Animate lights
+pointLight1.position.x = Math.sin(time * 0.5) * 15;
+pointLight1.position.y = Math.cos(time * 0.3) * 15;
+pointLight2.position.x = Math.cos(time * 0.4) * 12;
+pointLight2.position.y = Math.sin(time * 0.6) * 12;
+
+// Animate floating objects
+floatingObjects.forEach(obj => {
+obj.rotation.x += obj.userData.rotSpeed.x;
+obj.rotation.y += obj.userData.rotSpeed.y;
+obj.rotation.z += obj.userData.rotSpeed.z;
+obj.position.y += Math.sin(time * obj.userData.floatSpeed + obj.userData.floatOffset) * 0.005;
+});
+
+renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+camera.aspect = window.innerWidth / window.innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(window.innerWidth, window.innerHeight);
+});
+})();
+
+// ===== HERO ANIMATIONS (GSAP) =====
+function initHeroAnimations() {
+gsap.from('#heroBadge', { opacity: 0, y: 30, duration: 0.8, delay: 0.1 });
+gsap.from('#heroTitle', { opacity: 0, y: 40, duration: 1, delay: 0.3 });
+gsap.from('#heroSubtitle', { opacity: 0, y: 30, duration: 0.8, delay: 0.5 });
+gsap.from('#heroButtons', { opacity: 0, y: 30, duration: 0.8, delay: 0.7 });
+gsap.from('#heroImageWrapper', { opacity: 0, scale: 0.85, duration: 1.2, delay: 0.4, ease: 'back.out(1.2)' });
+}
+
+// ===== HERO IMAGE MOUSE PARALLAX =====
+const heroImageWrapper = document.getElementById('heroImageWrapper');
+const heroSection = document.getElementById('hero');
+heroSection.addEventListener('mousemove', (e) => {
+const rect = heroSection.getBoundingClientRect();
+const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20;
+const y = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
+heroImageWrapper.style.transform = `perspective(1000px) rotateY(${x * 0.3}deg) rotateX(${-y * 0.3}deg)`;
+});
+heroSection.addEventListener('mouseleave', () => {
+heroImageWrapper.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+});
+
+// ===== SHOWCASE MOUSE EFFECT =====
+const showcaseContainer = document.getElementById('showcaseContainer');
+if (showcaseContainer) {
+showcaseContainer.addEventListener('mousemove', (e) => {
+const rect = showcaseContainer.getBoundingClientRect();
+const x = ((e.clientX - rect.left) / rect.width - 0.5) * 15;
+const y = ((e.clientY - rect.top) / rect.height - 0.5) * 15;
+const img = document.getElementById('showcaseImage');
+if (img) {
+img.style.transform = `perspective(1000px) rotateY(${x * 0.4}deg) rotateX(${-y * 0.4}deg) translateY(${Math.sin(Date.now()*0.001)*5}px)`;
+}
+});
+showcaseContainer.addEventListener('mouseleave', () => {
+const img = document.getElementById('showcaseImage');
+if (img) img.style.transform = '';
+});
+}
+
+// ===== NAV SCROLL =====
+const navbar = document.getElementById('navbar');
+const backToTopBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+if (window.scrollY > 80) {
+navbar.classList.add('scrolled');
+} else {
+navbar.classList.remove('scrolled');
+}
+if (window.scrollY > 600) {
+backToTopBtn.classList.add('visible');
+} else {
+backToTopBtn.classList.remove('visible');
+}
+});
+
+// ===== MOBILE NAV =====
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+document.getElementById('mobileNav').classList.add('active');
+});
+document.getElementById('mobileNavClose').addEventListener('click', closeMobileNav);
+function closeMobileNav() {
+document.getElementById('mobileNav').classList.remove('active');
+}
+
+// ===== SCROLL REVEAL =====
+function revealOnScroll() {
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+reveals.forEach(el => {
+const rect = el.getBoundingClientRect();
+const windowHeight = window.innerHeight;
+if (rect.top < windowHeight - 80) {
+el.classList.add('active');
+}
+});
+}
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', () => setTimeout(revealOnScroll, 3000));
+
+// ===== COUNTER ANIMATION =====
+function animateCounters() {
+document.querySelectorAll('.stat-number').forEach(counter => {
+if (counter.dataset.animated) return;
+const rect = counter.getBoundingClientRect();
+if (rect.top < window.innerHeight - 50) {
+counter.dataset.animated = 'true';
+const target = parseInt(counter.dataset.count);
+const text = counter.textContent;
+const suffix = text.replace(/[0-9]/g, '');
+let current = 0;
+const increment = target / 60;
+const timer = setInterval(() => {
+current += increment;
+if (current >= target) {
+current = target;
+clearInterval(timer);
+}
+counter.textContent = Math.floor(current).toLocaleString() + suffix;
+}, 25);
+}
+});
+}
+window.addEventListener('scroll', animateCounters);
+
+// ===== FAQ ACCORDION =====
+function toggleFaq(element) {
+const item = element.parentElement;
+const answer = item.querySelector('.faq-answer');
+const isActive = item.classList.contains('active');
+
+// Close all
+document.querySelectorAll('.faq-item').forEach(faq => {
+faq.classList.remove('active');
+faq.querySelector('.faq-answer').style.maxHeight = null;
+});
+
+if (!isActive) {
+item.classList.add('active');
+answer.style.maxHeight = answer.scrollHeight + 'px';
+}
+}
+
+// ===== QUANTITY CONTROL =====
+function changeQty(delta) {
+const input = document.getElementById('quantity');
+let val = parseInt(input.value) || 1;
+val += delta;
+if (val < 1) val = 1;
+if (val > 99) val = 99;
+input.value = val;
+}
+
+// ===== WHATSAPP ORDER =====
+function submitOrder(e) {
+e.preventDefault();
+
+const quantity = document.getElementById('quantity').value || '1';
+const location = document.getElementById('location').value || '';
+const note = document.getElementById('note').value || '';
+
+if (!location.trim()) {
+document.getElementById('location').focus();
+document.getElementById('location').style.borderColor = '#ff4444';
+setTimeout(() => document.getElementById('location').style.borderColor = '', 2000);
+return;
+}
+
+const productName = 'Magnesium';
+const productImage = 'https://i.imgur.com/oHmKLG9.jpeg';
+
+const message = `مرحباً،
+
+أرغب بطلب هذا المنتج:
+
+اسم المنتج:
+${productName}
+
+رابط الصورة:
+${productImage}
+
+العدد:
+${quantity}
+
+الموقع:
+${location}
+
+الملاحظة:
+${note || 'لا يوجد'}
+
+---
+
+Hello,
+
+I would like to order this product:
+
+Product Name:
+${productName}
+
+Product Image:
+${productImage}
+
+Quantity:
+${quantity}
+
+Location:
+${location}
+
+Note:
+${note || 'N/A'}`;
+
+const encodedMessage = encodeURIComponent(message);
+const whatsappURL = `https://wa.me/96103332818?text=${encodedMessage}`;
+window.open(whatsappURL, '_blank');
+}
+
+// ===== GSAP SCROLL TRIGGERS =====
+gsap.registerPlugin(ScrollTrigger);
+
+// Parallax sections
+gsap.utils.toArray('.section').forEach(section => {
+gsap.fromTo(section, 
+{ backgroundPosition: '50% 0%' },
+{
+backgroundPosition: '50% 20%',
+ease: 'none',
+scrollTrigger: {
+trigger: section,
+start: 'top bottom',
+end: 'bottom top',
+scrub: true,
+},
+}
+);
+});
+
+// Showcase zoom
+gsap.fromTo('#showcaseImage', 
+{ scale: 0.9, opacity: 0.7 },
+{
+scale: 1,
+opacity: 1,
+scrollTrigger: {
+trigger: '#showcase',
+start: 'top 80%',
+end: 'center center',
+scrub: 1,
+},
+}
+);
+
+// Smooth anchor scrolling
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+});
+});
+</script>
+</body>
+</html>
